@@ -1,0 +1,8 @@
+{
+  "place": "none",
+  "title": "herdr-devrun",
+  "overlay": { "kind": "popup", "width": 360, "height": 210 },
+  "palette": [
+    { "title": "herdr-devrun: open", "command": "mod.open", "args": { "name": "herdr-devrun" }, "words": "herdr-devrun devrun dev services" }
+  ]
+}
