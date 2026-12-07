@@ -8,8 +8,6 @@ import support  # noqa: F401  (src 경로 준비)
 import core
 import i18n
 import panel
-import term
-from core import Status
 
 WRAPPER = [(29176, "cmd.exe")]
 PROMPT = "일괄 작업을 끝내시겠습니까 (Y/N)?"

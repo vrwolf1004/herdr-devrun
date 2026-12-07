@@ -22,7 +22,6 @@ from pathlib import Path
 import core
 from i18n import t
 
-PLUGIN_ID = "herdr-devrun"
 CONTROL_BOX_NAME = "control-box"
 WORKSPACE_LABEL = "devrun"
 PANEL_SCRIPT = Path(__file__).resolve().parent / "panel.py"

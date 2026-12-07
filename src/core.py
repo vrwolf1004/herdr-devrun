@@ -604,16 +604,6 @@ def _drop_pane(project_dir, state, pane):
         remove_state(project_dir)
 
 
-def restart_service(project_dir, config, service):
-    """중지한 뒤 다시 시작한다. 프로세스가 깨끗이 끝났으면 pane 을 그대로 쓰고, 끝나지 않아 pane 을 닫았으면 새로 연다.
-
-    Windows 의 .bat(gradlew 등)는 Ctrl+C 후 "일괄 작업을 끝내시겠습니까 (Y/N)?" 를 물어
-    입력 상태가 불확실해질 수 있어서, 끝나지 않은 경우는 pane 을 닫는다.
-    """
-    stop_service(project_dir, service["name"], stop_timeout(service))
-    start_service(project_dir, config, service)
-
-
 def service_status(service, state, child_map, pid_cache=None):
     """pid_cache(pane id → 셸 pid)를 주면 pane 마다 herdr process-info 를 다시 묻지 않는다.
 
