@@ -4,5 +4,5 @@ __pycache__/
 # 로컬 실행 설정 (실제 프로젝트 경로와 값이 들어 있다)
 .run/
 
-herdr-app/mods/*/gpui-kit.d.ts
-herdr-app/mods/*/jsconfig.json
+mods/*/gpui-kit.d.ts
+mods/*/jsconfig.json

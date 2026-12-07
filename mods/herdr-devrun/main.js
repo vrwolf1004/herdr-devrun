@@ -8,7 +8,7 @@ import { exec, run, focused, theme, props, closeOverlay } from "herdr";
 const DEVRUN_HOME = "C:/work/app/herdr-devrun";
 const DEVRUN = DEVRUN_HOME + "/src/devrun.py";
 // Backend used until the real devrun exposes status and settings: a virtual state file, no processes are started.
-const BACKEND = DEVRUN_HOME + "/herdr-app/mock/devrun_mock.py";
+const BACKEND = DEVRUN_HOME + "/mods/herdr-devrun/mock/devrun_mock.py";
 
 // Status indicators, as in the dashboard's table (docs/usage.md section 6).
 const STATUS = {
