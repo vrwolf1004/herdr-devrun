@@ -1,6 +1,6 @@
 {
   "panel.hint.help": "Ctrl+H справка",
-  "panel.help.body": "↑ ↓  выбор сервиса\nEnter  старт / стоп\nCtrl+S  запустить все   Ctrl+X  остановить все\nCtrl+R  перезапуск всех   Ctrl+O  браузер   Ctrl+E  настройки\nCtrl+L  Язык   Ctrl+C  выход",
+  "panel.help.body": "↑ ↓  выбор сервиса\nEnter  старт / стоп\nCtrl+S  запустить все   Ctrl+X  остановить все\nCtrl+R  перезапуск всех   Ctrl+O  браузер   Ctrl+E  настройки\nCtrl+L  Язык   Ctrl+Q  выход\nEsc  закрыть справку",
   "notice.title": "devrun",
   "notice.error_title": "Ошибка devrun",
   "notice.already_running": "Уже запущено: {label}",
@@ -56,6 +56,7 @@
   "panel.field.depends_on": "Зависит от (через запятую)",
   "panel.form.hint": "Enter далее · - очистить · Esc отмена",
   "panel.form.cancelled": "Отменено",
+  "panel.quit.confirm": "Выйти? y — выход, любая другая клавиша — остаться",
   "panel.form.saved": "Сохранено: {name}. Если сервис запущен, перезапустите его, чтобы применить изменения.",
   "panel.form.deleted": "Удалено: {name}",
   "panel.form.running_block": "Сначала остановите '{name}', затем удалите",

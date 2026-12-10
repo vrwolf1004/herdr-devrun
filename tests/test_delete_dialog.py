@@ -86,7 +86,7 @@ class DeleteDialogTest(unittest.TestCase):
         self.assertIsNone(self.panel.dialog)
 
     def test_n_esc_and_ctrl_c_cancel_without_deleting(self):
-        for key in ("n", "esc", "ctrl+c"):
+        for key in ("n", "esc"):
             with self.subTest(key=key):
                 self.open_dialog_by_button()
                 self.panel.dispatch(term.Event("key", key=key))

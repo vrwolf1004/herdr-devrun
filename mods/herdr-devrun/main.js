@@ -2,7 +2,10 @@
 // Works for any project: it reads the project from the focused pane's folder, so nothing here is tied to one repo.
 
 import { View, div, svg } from "gpui-kit";
-import { exec, run, focused, theme, props, closeOverlay } from "herdr";
+import { exec, run, focused, theme, props, closeOverlay, openOverlay } from "herdr";
+
+// Ctrl+Q or ✕ asks before closing this window; the shipped confirm mod runs the close on Enter.
+const askClose = () => openOverlay({ mod: "confirm", kind: "dialog", props: { title: "Close this window?", detail: "Enter closes it. Esc keeps it open.", command: { name: "overlay.close", args: { id: props().overlay } } } });
 
 // Where the devrun repo is installed. Every path the mod uses is built from this one value.
 const DEVRUN_HOME = "C:/work/app/herdr-devrun";
@@ -52,6 +55,8 @@ function unsupported(cx, what) {
 export default class DevrunView extends View {
   init(_props, cx) {
     this.handle = cx.focus_handle();
+    // A window does not take the keyboard when it opens, so take it once the first frame is up.
+    cx.spawn(async (ac) => { await ac.sleep(50); this.handle.focus(); });
     this.status = "ready";
     this.section = "services";
     this.project = "";
@@ -135,12 +140,18 @@ export default class DevrunView extends View {
       : this.section === "server" ? this.serverView(t, btn)
       : this.servicesView(t, btn);
     return div().id("herdr-devrun").track_focus(this.handle)
-      .on_key_down((e) => { if (e.key === "escape") closeOverlay(props().overlay); })
+      .on_key_down((e) => { if (e.keystroke === "ctrl-q") askClose(); })
       .w_full().h_full().p(14).gap(10).bg(t.popover).text_color(t.foreground).text_size(12).flex().flex_col()
       // Title line: the icon, then "devrun · <project>" for the focused pane's folder.
       .child(div().flex().flex_row().items_center().gap(8)
         .child(svg("mods/herdr-devrun/devrun.svg").size(16))
-        .child(div().font_bold().child("devrun · " + (this.project || "no project"))))
+        .child(div().font_bold().child("devrun · " + (this.project || "no project")))
+        .child(div().flex_1())
+        // ✕ on the title line's right: same as Ctrl+Q (asks before closing)
+        .child(div().id("herdr-devrun-close").size(26).flex().items_center().justify_center().rounded(7)
+          .border(1).border_color(t.border).bg(t.raised).hover((el) => el.bg(t.border)).cursor_pointer()
+          .tooltip("Close").on_click(() => askClose())
+          .child(svg("icons/lucide/x.svg").size(14).text_color(t.foreground))))
       // Section tabs, in order.
       .child(div().flex().flex_row().gap(6).children(SECTIONS.map(tab)))
       .child(div().flex().flex_col().gap(8).children(body))

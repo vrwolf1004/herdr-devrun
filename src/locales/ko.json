@@ -1,6 +1,6 @@
 {
   "panel.hint.help": "Ctrl+H 도움말",
-  "panel.help.body": "↑ ↓  서비스 선택\nEnter  시작 / 중지\nCtrl+S  전체 시작   Ctrl+X  전체 종료\nCtrl+R  전체 재시작   Ctrl+O  브라우저   Ctrl+E  설정\nCtrl+L  언어   Ctrl+C  종료",
+  "panel.help.body": "↑ ↓  서비스 선택\nEnter  시작 / 중지\nCtrl+S  전체 시작   Ctrl+X  전체 종료\nCtrl+R  전체 재시작   Ctrl+O  브라우저   Ctrl+E  설정\nCtrl+L  언어   Ctrl+Q  종료\nEsc  도움말 닫기",
   "notice.title": "devrun",
   "notice.error_title": "devrun 오류",
   "notice.already_running": "이미 실행 중입니다: {label}",
@@ -56,6 +56,7 @@
   "panel.field.depends_on": "의존 서비스 (쉼표로 구분)",
   "panel.form.hint": "Enter 다음 · - 비우기 · Esc 취소",
   "panel.form.cancelled": "취소했습니다",
+  "panel.quit.confirm": "종료할까요? y 를 누르면 종료, 다른 키는 취소",
   "panel.form.saved": "{name} 저장. 실행 중이면 재시작해야 바뀐 설정이 적용됩니다.",
   "panel.form.deleted": "{name} 삭제",
   "panel.form.running_block": "'{name}' 을(를) 먼저 중지해야 삭제할 수 있습니다",

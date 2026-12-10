@@ -5,7 +5,7 @@
 ### 0.6.6
 
 - Dashboard keys changed to Ctrl+letter: `Ctrl+S` start all, `Ctrl+X` stop all, `Ctrl+R` restart all (stop, then start), `Ctrl+O` browser, `Ctrl+E` config. The letter keys `a`, `x`, `r`, `o`, `e`, `q` were removed.
-- Ctrl+C closes the dashboard. `q` and Esc no longer close it.
+- Ctrl+Q (then `y`) closes the dashboard. Ctrl+C does nothing. `Esc` only closes the help popup, dialogs and forms.
 - The single-service restart key was removed. Restart all with `Ctrl+R`.
 - Bottom button row: Start all, Stop all, Browser, + Add. The Config, Language, and Close buttons were removed. The language is set with `HERDR_DEVRUN_LANG` or `config.json`.
 - `Ctrl+H` opens a help popup; the bottom line shows `Ctrl+H help`.

@@ -6,7 +6,7 @@ Open the palette and run `herdr-devrun: open` to see a project's dev services in
 
 ## What you see
 
-A popup, 360 px wide and 210 px high, centered over the herdr window. It can be closed with Escape.
+A popup, 360 px wide and 210 px high, centered over the herdr window. Ctrl+Q or the ✕ button asks `Close this window?` first. Escape also closes it (herdr-app closes popups on Escape).
 
 - **Title line** (top): the devrun icon, then `devrun · <project>`. It reads `devrun · no project` until the backend answers.
 - **Section tabs**: `Services`, `Settings`, `Server`. The one in use has a blue border.

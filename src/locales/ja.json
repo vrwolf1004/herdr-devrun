@@ -1,6 +1,6 @@
 {
   "panel.hint.help": "Ctrl+H ヘルプ",
-  "panel.help.body": "↑ ↓  サービス選択\nEnter  開始 / 停止\nCtrl+S  すべて開始   Ctrl+X  すべて停止\nCtrl+R  すべて再起動   Ctrl+O  ブラウザ   Ctrl+E  設定\nCtrl+L  言語   Ctrl+C  終了",
+  "panel.help.body": "↑ ↓  サービス選択\nEnter  開始 / 停止\nCtrl+S  すべて開始   Ctrl+X  すべて停止\nCtrl+R  すべて再起動   Ctrl+O  ブラウザ   Ctrl+E  設定\nCtrl+L  言語   Ctrl+Q  終了\nEsc  ヘルプを閉じる",
   "notice.title": "devrun",
   "notice.error_title": "devrun エラー",
   "notice.already_running": "すでに実行中です: {label}",
@@ -56,6 +56,7 @@
   "panel.field.depends_on": "依存先（カンマ区切り）",
   "panel.form.hint": "Enter 次へ · - 空にする · Esc キャンセル",
   "panel.form.cancelled": "キャンセルしました",
+  "panel.quit.confirm": "終了しますか？ y で終了、他のキーで取り消し",
   "panel.form.saved": "{name} を保存しました。実行中なら再起動すると変更が反映されます。",
   "panel.form.deleted": "{name} を削除しました",
   "panel.form.running_block": "'{name}' を先に停止してから削除してください",

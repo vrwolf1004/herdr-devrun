@@ -1,6 +1,6 @@
 {
   "panel.hint.help": "Ctrl+H ayuda",
-  "panel.help.body": "↑ ↓  elegir servicio\nEnter  iniciar / parar\nCtrl+S  iniciar todos   Ctrl+X  parar todos\nCtrl+R  reiniciar todos   Ctrl+O  navegador   Ctrl+E  config\nCtrl+L  Idioma   Ctrl+C  salir",
+  "panel.help.body": "↑ ↓  elegir servicio\nEnter  iniciar / parar\nCtrl+S  iniciar todos   Ctrl+X  parar todos\nCtrl+R  reiniciar todos   Ctrl+O  navegador   Ctrl+E  config\nCtrl+L  Idioma   Ctrl+Q  salir\nEsc  cerrar ayuda",
   "notice.title": "devrun",
   "notice.error_title": "Error de devrun",
   "notice.already_running": "Ya está en ejecución: {label}",
@@ -56,6 +56,7 @@
   "panel.field.depends_on": "Depende de (separado por comas)",
   "panel.form.hint": "Enter siguiente · - vaciar · Esc cancelar",
   "panel.form.cancelled": "Cancelado",
+  "panel.quit.confirm": "¿Salir? Pulsa y para salir, otra tecla para quedarte",
   "panel.form.saved": "{name} guardado. Si está en ejecución, reinícialo para aplicar los cambios.",
   "panel.form.deleted": "{name} eliminado",
   "panel.form.running_block": "Detén '{name}' antes de eliminarlo",

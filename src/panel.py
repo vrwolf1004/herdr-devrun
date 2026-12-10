@@ -3,7 +3,7 @@
 herdr 플러그인 pane(entrypoint "panel" / "panel-windows")으로 실행되며, 프로젝트 폴더는
 DEVRUN_PROJECT 로 받는다. 수동 실행/테스트 시에는 --dir 로 지정한다.
 
-  키    : ↑↓ 선택, Enter 시작/중지, r 재시작, a 전체 시작, x 전체 중지, o 브라우저, e 설정, q/Esc 닫기
+  키    : ↑↓ 선택, Enter 시작/중지, Ctrl+S/X/R 전체 시작·중지·재시작, Ctrl+O 브라우저, Ctrl+E 설정, Ctrl+Q 종료, Ctrl+H 도움말
   마우스: 행 클릭 선택, 행 더블클릭 시작/중지, 버튼 클릭, 휠 선택 이동
 """
 
@@ -43,8 +43,8 @@ STATUS_VIEW = {
 }
 assert set(STATUS_VIEW) == set(Status), "STATUS_VIEW is missing a Status"
 
-# 키: Enter 는 선택한 서비스 시작/중지, 나머지는 Ctrl+글자 (Ctrl+C 종료, Ctrl+H 도움말)
-KEY_COMMANDS = {"enter": "toggle", "ctrl+c": "quit", "": "help",
+# 키: Enter 는 선택한 서비스 시작/중지, 나머지는 Ctrl+글자 (Ctrl+Q 묻고 종료, Ctrl+H 도움말 열기, Esc 도움말 닫기)
+KEY_COMMANDS = {"enter": "toggle", "": "ask_quit", "": "help",
                 "": "start_all", "": "stop_all", "": "restart_all", "": "browser", "": "config",
                 "": "language"}
 # 한/영 상태가 한글이면 같은 자리의 두벌식 자모가 들어오므로 영문 키로 바꿔 받는다.
@@ -135,6 +135,7 @@ class Panel:
         self.pid_cache = {}     # pane id → 셸 pid (pane 이 살아 있는 동안 바뀌지 않는다)
         self.language_choice = i18n.saved_language()  # Ctrl+L 순환 위치 (None = 시스템)
         self.plan = None        # 진행 중인 전체 시작 (core.StartPlan)
+        self.quit_asked = False  # Ctrl+Q 를 눌러 종료를 묻는 중인지
         self.dialog = None      # 삭제 확인 알림 창 {"service": 서비스} (떠 있는 동안만)
         self.help_open = False  # Ctrl+H 도움말 창 (떠 있는 동안만)
         self.dialog_box = None  # 그려진 알림 창 (top, left, width): 창 밖 클릭 판정용
@@ -552,6 +553,9 @@ class Panel:
             self.cycle_language()
         elif command == "quit":
             self.running = False
+        elif command == "ask_quit":
+            self.quit_asked = True
+            self.set_message(t("panel.quit.confirm"))
         else:
             raise core.DevrunError(t("error.unknown_command", command=command))
 
@@ -611,7 +615,7 @@ class Panel:
 
     def form_input(self, event):
         form = self.form
-        if event.key in ("esc", "ctrl+c"):
+        if event.key == "esc":
             self.form = None
             self.set_message(t("panel.form.cancelled"))
         elif event.key == "enter":
@@ -795,11 +799,17 @@ class Panel:
     def dispatch(self, event):
         """입력 이벤트 하나를 처리한다. 폼이 열려 있으면 키는 폼이 받고, 클릭은 폼을 취소한 뒤 평소처럼 처리한다.
         휠은 폼 중에 무시한다."""
-        if self.help_open:  # 도움말 창이 떠 있으면 아무 키·클릭으로 닫는다 (Ctrl+C 는 그대로 끝낸다)
-            if event.kind == "key" and event.key == "ctrl+c":
+        if self.quit_asked and event.kind == "key":  # Ctrl+Q 뒤의 y 만 끝내고, 다른 키는 취소한다
+            self.quit_asked = False
+            if event.key == "y":
                 self.running = False
-                return
-            if event.kind in ("key", "mouse") and (event.kind == "key" or event.mouse in ("down", "double")):
+            else:
+                self.set_message("")
+            return
+        if self.help_open:  # 도움말은 Esc 로 닫고, 클릭으로도 닫는다
+            if event.kind == "key" and event.key == "esc":
+                self.help_open = False
+            if event.kind == "mouse" and event.mouse in ("down", "double"):
                 self.help_open = False
             return
         if self.dialog:
@@ -826,7 +836,7 @@ class Panel:
             key = key.lower() if len(key) == 1 else key
             if key == "y":
                 self.execute("dialog_confirm")
-            elif key in ("n", "esc", "ctrl+c"):  # 입력 폼과 같이 Ctrl+C 도 취소로 받는다
+            elif key in ("n", "esc"):
                 self.execute("dialog_cancel")
             return
         if event.kind == "mouse" and event.mouse in ("down", "double"):

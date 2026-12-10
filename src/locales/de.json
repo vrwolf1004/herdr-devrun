@@ -1,6 +1,6 @@
 {
   "panel.hint.help": "Strg+H Hilfe",
-  "panel.help.body": "↑ ↓  Dienst wählen\nEnter  starten / stoppen\nStrg+S  alle starten   Strg+X  alle stoppen\nStrg+R  alle neu starten   Strg+O  Browser   Strg+E  Konfig\nStrg+L  Sprache   Strg+C  beenden",
+  "panel.help.body": "↑ ↓  Dienst wählen\nEnter  starten / stoppen\nStrg+S  alle starten   Strg+X  alle stoppen\nStrg+R  alle neu starten   Strg+O  Browser   Strg+E  Konfig\nStrg+L  Sprache   Strg+Q  beenden\nEsc  Hilfe schließen",
   "notice.title": "devrun",
   "notice.error_title": "devrun-Fehler",
   "notice.already_running": "Läuft bereits: {label}",
@@ -56,6 +56,7 @@
   "panel.field.depends_on": "Abhängig von (kommagetrennt)",
   "panel.form.hint": "Enter weiter · - leeren · Esc abbrechen",
   "panel.form.cancelled": "Abgebrochen",
+  "panel.quit.confirm": "Beenden? y zum Beenden, andere Taste zum Bleiben",
   "panel.form.saved": "{name} gespeichert. Läuft der Dienst, neu starten, damit die Änderungen gelten.",
   "panel.form.deleted": "{name} gelöscht",
   "panel.form.running_block": "'{name}' zuerst stoppen, dann löschen",

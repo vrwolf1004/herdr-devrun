@@ -25,7 +25,7 @@ The dashboard shows service status, ports, and recent logs. Each service row has
                                                  Ctrl+H help
 ```
 
-Press `Ctrl+H` to open the help popup over the dashboard. Press any key or click to close it:
+Press `Ctrl+H` to open the help popup over the dashboard. Press `Esc` to close it:
 
 ```text
         ╭───────────────────────────────────────╮
@@ -36,7 +36,7 @@ Press `Ctrl+H` to open the help popup over the dashboard. Press any key or click
         │ Ctrl+S  start all   Ctrl+X  stop all  │
         │ Ctrl+R  restart all   Ctrl+O  browser │
         │ Ctrl+E  config   Ctrl+L  language     │
-        │ Ctrl+C  quit                          │
+        │ Ctrl+Q  quit                          │
         ╰───────────────────────────────────────╯
 ```
 
@@ -52,8 +52,9 @@ Press `Ctrl+H` to open the help popup over the dashboard. Press any key or click
 | `Ctrl+O` | Open the browser for the selected service |
 | `Ctrl+E` | Open the configuration |
 | `Ctrl+L` | Change the language: System → English → … → Japanese → System (saved to `config.json`) |
-| `Ctrl+H` | Show or hide the help popup |
-| `Ctrl+C` | Close the dashboard and return to the shell |
+| `Ctrl+H` | Open the help popup |
+| `Esc` | Close the help popup |
+| `Ctrl+Q` | Close the dashboard after you press `y` (returns to the shell) |
 
 This plugin shows a project dashboard, not a block in the Agents sidebar.
 

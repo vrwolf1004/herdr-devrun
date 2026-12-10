@@ -234,7 +234,7 @@ The services of a project run in one tab named after the project (or `tab` in th
 
 Run the `panel` action to open the dashboard in the project's tab, as the first pane (`control-box`) to the left of the services. If a dashboard for the same project is already in that tab, the action focuses it instead of opening another one.
 
-The dashboard runs as a command in the pane's shell. Pressing Ctrl+C stops it and returns to the shell prompt; it does not close the pane. The next `panel` action opens a fresh dashboard.
+The dashboard runs as a command in the pane's shell. Pressing Ctrl+Q and then `y` stops it and returns to the shell prompt; it does not close the pane. The next `panel` action opens a fresh dashboard.
 
 ```text
  ▣ devrun · my-project                                  2/3 running
@@ -251,7 +251,7 @@ The dashboard runs as a command in the pane's shell. Pressing Ctrl+C stops it an
                                                   Ctrl+H help
 ```
 
-The bottom line shows `Ctrl+H help` on the right. Press `Ctrl+H` to open a help popup that lists the keys; press any key or click to close it.
+The bottom line shows `Ctrl+H help` on the right. Press `Ctrl+H` to open a help popup that lists the keys; press `Esc` to close it.
 
 Each service row ends with `▶ Start` or `■ Stop`, `✎ Edit`, `✕ Delete`, and `⊗` (close the pane). Below 72 columns these show as icons only (`▶ ■ ✎ ✕ ⊗`).
 
@@ -281,12 +281,12 @@ Each service row ends with `▶ Start` or `■ Stop`, `✎ Edit`, `✕ Delete`, 
 | Open the configuration file | none | `Ctrl+E` |
 | Change the language (cycles, see Display language) | none | `Ctrl+L` |
 | Add a service | `+ Add` button | none |
-| Show or hide the help popup | none | `Ctrl+H` |
-| Close dashboard | none | `Ctrl+C` |
+| Open the help popup (`Esc` closes it) | none | `Ctrl+H` |
+| Close dashboard (asks for `y`) | none | `Ctrl+Q` |
 
-- Since 0.6.6 the letter keys (`a`, `x`, `r`, `o`, `e`, `q`) and `Esc` do nothing on the dashboard. There is no single-service restart; stop and start the service with `Enter`, or restart everything with `Ctrl+R`.
+- Since 0.6.6 the letter keys (`a`, `x`, `r`, `o`, `e`, `q`) do nothing on the dashboard. `Esc` only closes the help popup, a dialog, or a form. There is no single-service restart; stop and start the service with `Enter`, or restart everything with `Ctrl+R`.
 - `Ctrl+H` is told apart from Backspace on Windows. On Linux and macOS terminals both send the same code, so the help popup may not open there.
-- In a confirmation box, `y` confirms and `n`, `Esc`, or `Ctrl+C` cancels. With a Korean keyboard layout, `ㅛ=y` and `ㅜ=n`.
+- In a confirmation box, `y` confirms and `n` or `Esc` cancels. With a Korean keyboard layout, `ㅛ=y` and `ㅜ=n`.
 - Status and log previews refresh every second. The log preview shows the selected service's recent output; wrapped pane lines are displayed as their original single lines.
 - Start-all accepts input while it waits. Selecting Stop all during startup cancels remaining starts.
 - If the service list exceeds the screen, it scrolls with the selected row and shows `▲ n more` / `▼ n more` indicators.
