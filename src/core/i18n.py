@@ -19,7 +19,7 @@ from pathlib import Path
 
 SUPPORTED = ("en", "ko", "ru", "fr", "es", "de", "ja")
 DEFAULT = "en"
-LOCALES_DIR = Path(__file__).resolve().parent / "locales"
+LOCALES_DIR = Path(__file__).resolve().parents[1] / "locales"  # src/locales (이 파일은 src/core 에 있다)
 
 
 class _KeepMissing(dict):

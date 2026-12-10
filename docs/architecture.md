@@ -1,18 +1,18 @@
 # 구조
 
-Python 3.8+ 표준 라이브러리만 쓴다. 매니페스트가 같은 액션을 OS별로 선언하고(Windows `python`, Linux/macOS `python3`), 액션 진입점은 `src/devrun.py`다. `panel` 액션은 프로젝트 탭 안에 대시보드 pane을 만들고 셸에 대시보드 명령을 실행한다. OS마다 다른 부분은 `procs.py`(프로세스)와 `term.py`(터미널 입력)에 모았다.
+Python 3.8+ 표준 라이브러리만 쓴다. 매니페스트가 같은 액션을 OS별로 선언하고(Windows `python`, Linux/macOS `python3`), 액션 진입점은 `src/extend/devrun.py`다. `panel` 액션은 프로젝트 탭 안에 대시보드 pane을 만들고 셸에 대시보드 명령을 실행한다. OS마다 다른 부분은 `procs.py`(프로세스)와 `term.py`(터미널 입력)에 모았다.
 
 ```text
 herdr-plugin.toml
-  └─ [[actions]] up / down / restart / init / panel (+ -windows) ─ src/devrun.py <action>
-     [[panes]] panel (+ panel-windows) ─────────────────────────── src/panel.py (direct entrypoint)
+  └─ [[actions]] up / down / restart / init / panel (+ -windows) ─ src/extend/devrun.py <action>
+     [[panes]] panel (+ panel-windows) ─────────────────────────── src/extend/panel.py (direct entrypoint)
 
-src/devrun.py ── src/core.py ─ src/procs.py   프로세스·포트 조회 (OS별)
-      │         ├─ src/term.py                터미널 입출력 (OS별)
-      │         └─ src/i18n.py ─ src/locales/*.json  문구 번역
-      └─ pane.split + pane.run ─ src/panel.py  대시보드
+src/extend/devrun.py ── src/core/core.py ─ src/core/procs.py   프로세스·포트 조회 (OS별)
+      │         ├─ src/extend/term.py                터미널 입출력 (OS별)
+      │         └─ src/core/i18n.py ─ src/locales/*.json  문구 번역
+      └─ pane.split + pane.run ─ src/extend/panel.py  대시보드
 
-src/core.py
+src/core/core.py
   ├─ herdr CLI (HERDR_BIN_PATH)          탭·pane 생성, 명령 실행, 상태 조회, 알림
   ├─ <project>/.herdr-devrun.json        서비스 정의 (사용자 작성)
   └─ HERDR_PLUGIN_STATE_DIR/<hash>.json  실행 상태 (플러그인 관리)
@@ -21,18 +21,18 @@ src/core.py
 ## 모듈 책임
 
 - `herdr-plugin.toml`: 플러그인 id, 지원 플랫폼, 최소 herdr 버전, 액션과 pane 선언. 명령은 셸을 거치지 않는 argv 배열이다. 모든 명령에 `-X utf8`을 붙여 OS 로캘과 상관없이 UTF-8로 입출력한다.
-- `src/core.py`: 실행 흐름 없이 함수와 상수만 둔다.
+- `src/core/core.py`: 실행 흐름 없이 함수와 상수만 둔다.
   - herdr: `herdr()`(실행 + exit code 확인 + JSON의 `result` 반환), `herdr_text()`, `notify()`, `pane_id_of()`, `tab_exists()`, `live_pane_ids()`
   - config: `start_dir()`, `find_config_path()`, `read_config()`(필수 항목, 이름 중복, 시간 값, `depends_on` 대상·순환 검사), `service_command()`(OS별 명령 선택), `tab_label()`, `service_dir()`, `env_args()`
   - state: `read_state()`, `write_state()`, `remove_state()`, `live_state()`(사라진 탭·pane 정리), `find_pane()`, `panel_marker_path()`(열린 대시보드 pane id)
   - service: `Status`, `start_service()`(포트 충돌 검사 포함), `stop_service()`, `restart_service()`, `interrupt_and_wait()`(Y/N 질문에 Y로 답함), `stop_all_services()`, `close_service_pane()`, `service_status()`(셸 pid 캐시 사용 가능), `service_log()`, `_pane_busy()`·`_release_wrapper()`(시작 전 래퍼 정리)
   - project: `StartPlan`(depends_on 순서로 단계적 시작), `is_ready()`, `up()`, `down()`, `init()`과 init 감지 함수
   - `DevrunError`: 사용자에게 그대로 보여 줄 오류. 액션은 알림 + stderr + exit 1, 대시보드는 아래 줄 메시지로 보여 준다. `PortInUseError`는 그 하위 클래스다.
-- `src/procs.py`: `child_process_map()`(부모 pid → [(자식 pid, 이름)]), `has_running_children()`, `is_listening()`, 파싱 함수 `parse_proc_stat()`, `parse_ps_line()`.
-- `src/term.py`: `open_terminal()`이 OS에 맞는 터미널 객체를 돌려준다. `with` 블록 안에서 대체 화면과 입력 모드를 켜고, `read(timeout)`이 `Event` 목록을 돌려준다. `size()`, `write()`.
-- `src/i18n.py`: 언어 결정, 번역 파일 로드, `t(key, **values)` 문구 치환. 지원 언어는 `en`, `ko`, `ru`, `fr`, `es`, `de`, `ja`이며 문구는 `src/locales/<언어>.json`에 둔다.
-- `src/devrun.py`: 액션 진입점(argparse). 시작 폴더와 설정 파일을 찾아 `core` 함수를 부른다. `up`·`restart`는 먼저 `open_control_box()`로 프로젝트 탭을 만든다. 같은 label의 `devrun` space가 있으면 그 안에 탭만 더하고, 없으면 space를 새로 만든다. 탭의 첫 pane(`control-box`)에 `panel.py` 명령을 입력하고 pane id를 표식 파일에 기록한다. `panel` 액션은 표식의 pane이 같은 프로젝트 탭에 있으면 포커스만 두고, 없으면 서비스 pane 옆(서비스 탭이 없으면 현재 pane 옆)에 대시보드 pane을 나눈다. 명령이 끝나면(예: Ctrl+C) `panel.py`가 표식을 지운다.
-- `src/panel.py`: 대시보드. `Panel` 클래스가 화면 상태, 그리기, 입력 해석, 명령 실행을 맡는다.
+- `src/core/procs.py`: `child_process_map()`(부모 pid → [(자식 pid, 이름)]), `has_running_children()`, `is_listening()`, 파싱 함수 `parse_proc_stat()`, `parse_ps_line()`.
+- `src/extend/term.py`: `open_terminal()`이 OS에 맞는 터미널 객체를 돌려준다. `with` 블록 안에서 대체 화면과 입력 모드를 켜고, `read(timeout)`이 `Event` 목록을 돌려준다. `size()`, `write()`.
+- `src/core/i18n.py`: 언어 결정, 번역 파일 로드, `t(key, **values)` 문구 치환. 지원 언어는 `en`, `ko`, `ru`, `fr`, `es`, `de`, `ja`이며 문구는 `src/locales/<언어>.json`에 둔다.
+- `src/extend/devrun.py`: 액션 진입점(argparse). 시작 폴더와 설정 파일을 찾아 `core` 함수를 부른다. `up`·`restart`는 먼저 `open_control_box()`로 프로젝트 탭을 만든다. 같은 label의 `devrun` space가 있으면 그 안에 탭만 더하고, 없으면 space를 새로 만든다. 탭의 첫 pane(`control-box`)에 `panel.py` 명령을 입력하고 pane id를 표식 파일에 기록한다. `panel` 액션은 표식의 pane이 같은 프로젝트 탭에 있으면 포커스만 두고, 없으면 서비스 pane 옆(서비스 탭이 없으면 현재 pane 옆)에 대시보드 pane을 나눈다. 명령이 끝나면(예: Ctrl+C) `panel.py`가 표식을 지운다.
+- `src/extend/panel.py`: 대시보드. `Panel` 클래스가 화면 상태, 그리기, 입력 해석, 명령 실행을 맡는다.
 
 ## 실행 흐름
 
@@ -176,6 +176,6 @@ with terminal:   입력 모드 변경 → 대체 화면, 커서 숨김
 - **pane id 위치**: `tab create`는 `result.root_pane.pane_id`, `pane split`은 `result.pane.pane_id`로 돌려준다. `pane_id_of()`가 둘 다 처리한다.
 - **환경변수**: `--env KEY=VALUE`는 pane에서 실행되는 셸 프로세스에 들어가므로, 그 셸에서 실행하는 서비스 명령이 물려받는다.
 - **언어**: `HERDR_DEVRUN_LANG` 환경변수 → `HERDR_PLUGIN_CONFIG_DIR/config.json`의 `lang` → OS 언어 → `en` 순서로 결정한다. Windows는 사용자 UI 언어, Linux/macOS는 `LC_ALL`, `LC_MESSAGES`, `LANG` 순서로 감지한다. 지원하지 않는 언어는 다음 단계로 넘어가고, 빠진 번역 키는 영어로 대체한다.
-- **플러그인 pane cwd**: 매니페스트의 직접 `panel` pane은 플러그인 폴더에서 `src/panel.py`를 실행한다. 일반 `panel` 액션은 pane을 나눈 뒤 셸에 절대 경로 명령을 실행하고, 프로젝트 루트를 `--dir`로 전달한다.
+- **플러그인 pane cwd**: 매니페스트의 직접 `panel` pane은 플러그인 폴더에서 `src/extend/panel.py`를 실행한다. 일반 `panel` 액션은 pane을 나눈 뒤 셸에 절대 경로 명령을 실행하고, 프로젝트 루트를 `--dir`로 전달한다.
 - **테스트**: `tests/`의 표준 `unittest`(`python -m unittest discover -s tests`). herdr 없이 도는 부분(입력 해석, 설정 검증, 프로세스 판정, 번역 파일, 대시보드 그리기)을 다룬다. `.github/workflows/test.yml`이 push마다 Windows/Ubuntu/macOS × Python 3.8/3.12에서 돌린다. herdr가 필요한 시작·중지 흐름은 자동 테스트가 없어 실제 herdr에서 확인한다.
 - **액션 id 중복 불가**: herdr 0.9.4는 플랫폼이 달라도 같은 액션 id를 거부한다(`duplicate_plugin_action_id`). 확장자 없는 상대 경로 명령(`bin/devrun`)은 Windows에서 찾지 못해, OS별 공용 실행 파일 방식도 쓸 수 없었다.

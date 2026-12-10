@@ -1,0 +1,24 @@
+# 테스트 기록: herdr-devrun core/extend 정리
+
+- 날짜: 2026-12-10 20:34
+- 대상: 작업 트리 (src/core, src/extend, mods/herdr-devrun/core.js 분리 후 상태, 커밋 전)
+- 환경: Windows 11, Python (python 명령), Node v24.11.0
+
+## 실행 명령과 결과
+
+| 항목 | 명령 | 결과 |
+| --- | --- | --- |
+| 문법 검사 | `python -m py_compile src/core/core.py src/extend/devrun.py src/core/i18n.py src/extend/panel.py src/core/procs.py src/extend/term.py src/core/presets.py` | 통과 |
+| 단위 테스트 | `python -m unittest discover -s tests` | 통과: 221개 실행, OK |
+| herdr-app 검사 | `herdr-app check mods/herdr-devrun` | 통과: check passed |
+| JS 문법 (새 파일) | `node --check mods/herdr-devrun/core.js` | 통과 (exit 0) |
+| JS 문법 (기존 파일) | `node --check mods/herdr-devrun/main.js` | 통과 (exit 0) |
+| Rust 테스트 | `cargo test` | 해당 없음 (Rust 코드 없음) |
+| 짧은 실행: devrun 진입점 | `python -X utf8 src/extend/devrun.py --help` | 통과: 사용법 출력 (up, down, restart, init, panel) |
+| 짧은 실행: 대시보드 진입점 | `python -X utf8 src/extend/panel.py --help` | 통과: 사용법 출력 |
+| 짧은 실행: mock 백엔드 | `python -X utf8 mods/herdr-devrun/mock/devrun_mock.py status` | 통과: JSON 상태 출력 |
+
+## 메모
+
+- 대시보드 TUI 를 실제 터미널에서 조작하는 것은 이 기록의 범위가 아니다 (짧은 실행은 `--help` 까지).
+- 실패 원인과 위치: 없음 (모든 항목 통과). 코드는 수정하지 않았다.

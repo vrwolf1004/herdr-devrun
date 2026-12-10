@@ -28,7 +28,8 @@ class LocaleFilesTest(unittest.TestCase):
 
     def test_keys_used_in_code_exist(self):
         base = load(i18n.DEFAULT)
-        for path in i18n.LOCALES_DIR.parent.glob("*.py"):
+        src = i18n.LOCALES_DIR.parent  # src: 코드는 src/core 와 src/extend 에 있다
+        for path in [*(src / "core").glob("*.py"), *(src / "extend").glob("*.py")]:
             for key in re.findall(r"""\bt\(\s*["']([\w.]+)["']""", path.read_text(encoding="utf-8")):
                 if not key.endswith("."):
                     self.assertIn(key, base, f"{path.name}: {key}")

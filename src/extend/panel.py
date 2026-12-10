@@ -17,6 +17,9 @@ import unicodedata
 import webbrowser
 from pathlib import Path
 
+# core 모듈(core, i18n, procs, presets)은 src/core 에 있다. 이 파일을 직접 실행해도 찾도록 경로를 넣는다.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "core"))
+
 import core
 import devrun
 import i18n

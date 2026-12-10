@@ -58,6 +58,10 @@ Press `Ctrl+H` to open the help popup over the dashboard. Press `Esc` to close i
 
 This plugin shows a project dashboard, not a block in the Agents sidebar.
 
+## GUI window
+
+The palette item `herdr-devrun: open` opens the devrun window, which can be dragged. The ✕ button on the title line, or Ctrl+Q, asks `Close this window?`; Enter in that dialog closes the window.
+
 ## Installation
 
 ```sh

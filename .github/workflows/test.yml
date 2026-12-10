@@ -22,6 +22,6 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: compile
-        run: python -m py_compile src/core.py src/devrun.py src/i18n.py src/panel.py src/procs.py src/term.py
+        run: python -m py_compile src/core/core.py src/extend/devrun.py src/core/i18n.py src/extend/panel.py src/core/procs.py src/extend/term.py
       - name: unittest
         run: python -m unittest discover -s tests -v

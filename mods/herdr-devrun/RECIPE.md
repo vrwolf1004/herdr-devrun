@@ -23,7 +23,7 @@ Colours: popup background `theme().popover`; text `theme().foreground`; muted la
 - **Opening**: the popup runs the backend once with `status` and shows the services, settings and server it returns.
 - **Row and bottom buttons**: each runs one backend command, shows `<label>…` in the status line, then the result (`<label> done`) and the new state.
 - **Edit (`✎`), Delete (`✕`) and close pane (`⊗`)**: not supported yet. They only write `Edit is not supported yet` (or `Delete …`, `Closing a pane …`) in the status line.
-- **Open dashboard**: runs `python -X utf8 <DEVRUN_HOME>/src/devrun.py panel --dir <focused pane's folder>` in a new pane to the right, then closes the popup. **Dashboard in tab** does the same in a new tab named `devrun`. If the focused pane has no folder, the status line says `no folder in the focused pane`.
+- **Open dashboard**: runs `python -X utf8 <DEVRUN_HOME>/src/extend/devrun.py panel --dir <focused pane's folder>` in a new pane to the right, then closes the popup. **Dashboard in tab** does the same in a new tab named `devrun`. If the focused pane has no folder, the status line says `no folder in the focused pane`.
 - **Escape**: closes the popup.
 - **Nothing runs in the background.** The backend runs only when a button is pressed or the popup opens.
 

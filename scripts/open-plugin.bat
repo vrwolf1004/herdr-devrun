@@ -1,11 +1,11 @@
 @echo off
 rem Pick where the plugin runs, then run it.
-rem   1) dashboard here : run the dashboard (src/panel.py) in this cmd window, for the project in the current folder
+rem   1) tui here       : run the dashboard (src/extend/panel.py) in this cmd window, for the project in the current folder
 rem   2) app window     : open this plugin's mod as a draggable window (mod.open)
 rem   3) app here       : under verification. Shows a warning, then opens the app in a pane (right or down)
 rem The plugin name is taken from this script's folder (the plugin repo), so the script works in any plugin.
 
-echo   1) dashboard here
+echo   1) tui here
 echo   2) app window
 echo   3) app here (under verification)
 for %%I in ("%~dp0..") do set "PLUGIN=%%~nxI"
@@ -21,7 +21,7 @@ exit /b 1
 :here
 rem devrun has no tui = line in herdr-plugin.toml, so run the dashboard script directly
 set "DEVRUN_PROJECT=%CD%"
-python -X utf8 "%~dp0..\src\panel.py"
+python -X utf8 "%~dp0..\src\extend\panel.py"
 exit /b
 
 :window

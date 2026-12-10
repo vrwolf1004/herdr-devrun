@@ -3,28 +3,16 @@
 
 import { View, div, svg } from "gpui-kit";
 import { exec, run, focused, theme, props, closeOverlay, openOverlay } from "herdr";
+import { STATUS, SECTIONS, isOn, runningCount, serverOn } from "./core.js";
 
 // Ctrl+Q or ✕ asks before closing this window; the shipped confirm mod runs the close on Enter.
 const askClose = () => openOverlay({ mod: "confirm", kind: "dialog", props: { title: "Close this window?", detail: "Enter closes it. Esc keeps it open.", command: { name: "overlay.close", args: { id: props().overlay } } } });
 
 // Where the devrun repo is installed. Every path the mod uses is built from this one value.
 const DEVRUN_HOME = "C:/work/app/herdr-devrun";
-const DEVRUN = DEVRUN_HOME + "/src/devrun.py";
+const DEVRUN = DEVRUN_HOME + "/src/extend/devrun.py";
 // Backend used until the real devrun exposes status and settings: a virtual state file, no processes are started.
 const BACKEND = DEVRUN_HOME + "/mods/herdr-devrun/mock/devrun_mock.py";
-
-// Status indicators, as in the dashboard's table (docs/usage.md section 6).
-const STATUS = {
-  running: { icon: "●", label: "Running", color: "#2f9e44" },
-  starting: { icon: "◐", label: "Starting", color: "#e8a317" },
-  exited: { icon: "✕", label: "Exited", color: "#c92a2a" },
-  stopped: { icon: "○", label: "Stopped", color: "#868e96" },
-  waiting: { icon: "◔", label: "Waiting", color: "#868e96" },
-  working: { icon: "…", label: "Working", color: "#868e96" },
-};
-
-// The sections, in the order they are shown.
-const SECTIONS = [["services", "Services"], ["settings", "Settings"], ["server", "Server"]];
 
 // Runs one backend command and stores the state it returns (project, services, server, settings).
 function backend(cx, args, label) {
@@ -78,10 +66,10 @@ export default class DevrunView extends View {
 
   // Services: the dashboard's table, one row per service with its row buttons.
   servicesView(t, btn) {
-    const running = this.services.filter((s) => s.state === "running").length;
+    const running = runningCount(this.services);
     const rowOf = (s) => {
       const st = STATUS[s.state] ?? STATUS.stopped;
-      const on = s.state === "running" || s.state === "starting";
+      const on = isOn(s.state);
       return div().id("devrun-row-" + s.name).h(32).flex().flex_row().items_center().gap(8).px(8).rounded(6)
         .child(div().w(84).text_color(st.color).child(st.icon + " " + st.label))
         .child(div().flex_1().truncate().child(s.name))
@@ -118,7 +106,7 @@ export default class DevrunView extends View {
 
   // Server: whether the devrun server runs, and its start, stop and restart buttons.
   serverView(t, btn) {
-    const on = this.server === "running";
+    const on = serverOn(this.server);
     return [
       div().h(34).flex().flex_row().items_center().gap(8).px(8)
         .child(div().text_color(on ? STATUS.running.color : STATUS.stopped.color).child((on ? "● " : "○ ") + (on ? "Running" : "Stopped"))),

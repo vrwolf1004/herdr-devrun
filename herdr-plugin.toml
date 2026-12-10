@@ -16,42 +16,42 @@ id = "up"
 title = "devrun: start services"
 platforms = ["linux", "macos"]
 contexts = ["pane", "workspace"]
-command = ["python3", "-X", "utf8", "src/devrun.py", "up"]
+command = ["python3", "-X", "utf8", "src/extend/devrun.py", "up"]
 
 [[actions]]
 id = "run"
 title = "devrun: start services"
 platforms = ["linux", "macos"]
 contexts = ["pane", "workspace"]
-command = ["python3", "-X", "utf8", "src/devrun.py", "up"]
+command = ["python3", "-X", "utf8", "src/extend/devrun.py", "up"]
 
 [[actions]]
 id = "down"
 title = "devrun: stop services"
 platforms = ["linux", "macos"]
 contexts = ["pane", "workspace"]
-command = ["python3", "-X", "utf8", "src/devrun.py", "down"]
+command = ["python3", "-X", "utf8", "src/extend/devrun.py", "down"]
 
 [[actions]]
 id = "restart"
 title = "devrun: restart services"
 platforms = ["linux", "macos"]
 contexts = ["pane", "workspace"]
-command = ["python3", "-X", "utf8", "src/devrun.py", "restart"]
+command = ["python3", "-X", "utf8", "src/extend/devrun.py", "restart"]
 
 [[actions]]
 id = "panel"
 title = "devrun: open dashboard"
 platforms = ["linux", "macos"]
 contexts = ["pane", "workspace"]
-command = ["python3", "-X", "utf8", "src/devrun.py", "panel"]
+command = ["python3", "-X", "utf8", "src/extend/devrun.py", "panel"]
 
 [[actions]]
 id = "init"
 title = "devrun: create .herdr-devrun.json"
 platforms = ["linux", "macos"]
 contexts = ["pane", "workspace"]
-command = ["python3", "-X", "utf8", "src/devrun.py", "init"]
+command = ["python3", "-X", "utf8", "src/extend/devrun.py", "init"]
 
 # panel 액션이 DEVRUN_PROJECT(프로젝트 폴더)를 넣어 연다.
 [[panes]]
@@ -59,7 +59,7 @@ id = "panel"
 title = "devrun"
 platforms = ["linux", "macos"]
 placement = "split"
-command = ["python3", "-X", "utf8", "src/panel.py"]
+command = ["python3", "-X", "utf8", "src/extend/panel.py"]
 
 # ---------------------------------------------------------------- Windows
 
@@ -68,46 +68,46 @@ id = "up-windows"
 title = "devrun: start services"
 platforms = ["windows"]
 contexts = ["pane", "workspace"]
-command = ["python", "-X", "utf8", "src/devrun.py", "up"]
+command = ["python", "-X", "utf8", "src/extend/devrun.py", "up"]
 
 [[actions]]
 id = "run-windows"
 title = "devrun: start services"
 platforms = ["windows"]
 contexts = ["pane", "workspace"]
-command = ["python", "-X", "utf8", "src/devrun.py", "up"]
+command = ["python", "-X", "utf8", "src/extend/devrun.py", "up"]
 
 [[actions]]
 id = "down-windows"
 title = "devrun: stop services"
 platforms = ["windows"]
 contexts = ["pane", "workspace"]
-command = ["python", "-X", "utf8", "src/devrun.py", "down"]
+command = ["python", "-X", "utf8", "src/extend/devrun.py", "down"]
 
 [[actions]]
 id = "restart-windows"
 title = "devrun: restart services"
 platforms = ["windows"]
 contexts = ["pane", "workspace"]
-command = ["python", "-X", "utf8", "src/devrun.py", "restart"]
+command = ["python", "-X", "utf8", "src/extend/devrun.py", "restart"]
 
 [[actions]]
 id = "panel-windows"
 title = "devrun: open dashboard"
 platforms = ["windows"]
 contexts = ["pane", "workspace"]
-command = ["python", "-X", "utf8", "src/devrun.py", "panel"]
+command = ["python", "-X", "utf8", "src/extend/devrun.py", "panel"]
 
 [[actions]]
 id = "init-windows"
 title = "devrun: create .herdr-devrun.json"
 platforms = ["windows"]
 contexts = ["pane", "workspace"]
-command = ["python", "-X", "utf8", "src/devrun.py", "init"]
+command = ["python", "-X", "utf8", "src/extend/devrun.py", "init"]
 
 [[panes]]
 id = "panel-windows"
 title = "devrun"
 platforms = ["windows"]
 placement = "split"
-command = ["python", "-X", "utf8", "src/panel.py"]
+command = ["python", "-X", "utf8", "src/extend/panel.py"]

@@ -114,7 +114,10 @@ herdr server reload-config  # 실행 중인 서버에 반영
 - 액션은 **포커스된 pane의 작업 폴더**를 기준으로 실행된다. 프로젝트 안의 pane에서 실행하거나, CLI에서 `--dir` 을 지정한다:
 
   ```sh
-  python -X utf8 src/devrun.py up --dir <프로젝트 폴더>
+  # Windows
+  python -X utf8 src/extend/devrun.py up --dir <프로젝트 폴더>
+  # Linux, macOS
+  python3 -X utf8 src/extend/devrun.py up --dir <프로젝트 폴더>
   ```
 
 - 설정 파일이 없는 폴더(예: `C:\work\app`)의 pane에서 실행하면 `.herdr-devrun.json 을 찾을 수 없습니다` 오류가 난다.
@@ -310,7 +313,7 @@ herdr server reload-config  # 실행 중인 서버에 반영
 
 **닫기(`⊗`)**는 확인 창 "'<이름>' 창을 닫을까요?"를 띄운다. `y`를 누르거나 **닫기** 버튼을 클릭하면 그 서비스의 pane을 닫는다. 실행 중이면 먼저 끈다. 탭과 컨트롤 박스는 남으므로 나중에 같은 서비스를 다시 시작할 수 있다.
 
-프리셋은 `src/presets.py` 에 있다. 프리셋 값은 설정 파일에 그대로 쓰이므로, 저장 전에 확인한다. Windows 명령과 Unix 명령이 다르면(예: Gradle 의 `gradlew.bat` 과 `./gradlew`) 서비스는 `command_windows` 와 `command_unix` 로 저장된다. 지금 쓰는 OS 의 명령은 입력한 값을, 다른 OS 의 명령은 프리셋 값을 쓴다.
+프리셋은 `src/core/presets.py` 에 있다. 프리셋 값은 설정 파일에 그대로 쓰이므로, 저장 전에 확인한다. Windows 명령과 Unix 명령이 다르면(예: Gradle 의 `gradlew.bat` 과 `./gradlew`) 서비스는 `command_windows` 와 `command_unix` 로 저장된다. 지금 쓰는 OS 의 명령은 입력한 값을, 다른 OS 의 명령은 프리셋 값을 쓴다.
 
 | 분류 | 기술 | 명령 (Windows / Unix) | 포트 | 출처 |
 |---|---|---|---|---|
@@ -406,8 +409,14 @@ herdr server reload-config  # 실행 중인 서버에 반영
 
 ```sh
 # 플러그인 폴더에서. Windows 는 python, Linux/macOS 는 python3
-python -X utf8 src/devrun.py up --dir <프로젝트 폴더>     # up / down / restart / init
-python -X utf8 src/panel.py --dir <프로젝트 폴더>         # 대시보드를 지금 터미널에서 바로 실행
+# Windows
+python -X utf8 src/extend/devrun.py up --dir <프로젝트 폴더>     # up / down / restart / init
+# Linux, macOS
+python3 -X utf8 src/extend/devrun.py up --dir <프로젝트 폴더>     # up / down / restart / init
+# Windows
+python -X utf8 src/extend/panel.py --dir <프로젝트 폴더>         # 대시보드를 지금 터미널에서 바로 실행
+# Linux, macOS
+python3 -X utf8 src/extend/panel.py --dir <프로젝트 폴더>         # 대시보드를 지금 터미널에서 바로 실행
 ```
 
 - 코드를 고친 뒤 확인하거나, 액션이 실패한 원인을 콘솔에서 바로 볼 때 쓴다. herdr CLI가 서버에 연결해야 하므로 herdr 안의 pane에서 실행한다.
@@ -421,3 +430,12 @@ python -X utf8 src/panel.py --dir <프로젝트 폴더>         # 대시보드�
 - [개발](development.md): 코드 구조, 테스트, 설정 항목과 액션 추가
 - [만든 이유와 범위](start-idea.md)
 - [할 일](todo.md): 개선 목록
+
+## 운영체제별 차이
+
+- **실행 명령**: Windows 는 `python`, Linux·macOS 는 `python3` 를 쓴다 (`herdr-plugin.toml` 과 같다).
+- **Windows 키**: 콘솔에서 키를 읽는다. Ctrl+H (``) 는 Backspace (`backspace`) 와 구분된다 (`src/extend/term.py`, `_WindowsTerminal`).
+- **Linux·macOS 키**: 터미널을 raw 모드로 바꾼다 (`src/extend/term.py`, `_UnixTerminal`). 그 OS 에서 Ctrl+H 가 Backspace 와 구분되는지는 미검증이다. 일부 터미널은 같은 코드를 보낸다.
+- **macOS Command 키**: 쓰지 않는다. 코드에 `cmd-` 바인딩이 없다 (`src/extend/panel.py`, `mods/herdr-devrun/main.js`). macOS 에서 창의 Ctrl+Q 가 모드까지 전달되는지는 미검증이다.
+- **스크립트**: `scripts/open-plugin.bat` 은 Windows 에서만 실행된다.
+- **이 환경에서 확인하지 않은 것**: Linux·macOS 의 키보드 동작 전체 (위 항목 포함).

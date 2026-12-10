@@ -118,7 +118,10 @@ herdr server reload-config  # Apply it to the running server
 - Actions start from the focused pane's working directory. Use a pane inside the project, or pass `--dir` to the CLI:
 
   ```sh
-  python -X utf8 src/devrun.py up --dir <project-folder>
+  # Windows
+  python -X utf8 src/extend/devrun.py up --dir <project-folder>
+  # Linux, macOS
+  python3 -X utf8 src/extend/devrun.py up --dir <project-folder>
   ```
 
 - A pane whose folder has no config file (for example a parent folder such as `C:\work\app`) fails with `.herdr-devrun.json 을 찾을 수 없습니다`.
@@ -318,7 +321,7 @@ The whole configuration is validated after the last step. If validation fails (f
 
 **Close** (`⊗`) opens a confirmation box, "Close '<name>' window?". Press `y` or click **Close** to close the service's pane; a running process is stopped first. The tab and the control box stay, so you can start the service again later.
 
-Presets are defined in `src/presets.py`. A preset's values are written as you see them, so check them before saving. When the Windows and Unix commands differ (for example Gradle's `gradlew.bat` and `./gradlew`), the service is saved with `command_windows` and `command_unix`. The command for the OS you are on comes from your edit; the other OS keeps the preset command.
+Presets are defined in `src/core/presets.py`. A preset's values are written as you see them, so check them before saving. When the Windows and Unix commands differ (for example Gradle's `gradlew.bat` and `./gradlew`), the service is saved with `command_windows` and `command_unix`. The command for the OS you are on comes from your edit; the other OS keeps the preset command.
 
 | Category | Technology | Command (Windows / Unix) | Port | Source |
 |---|---|---|---|---|
@@ -414,8 +417,14 @@ Gradle instead of Maven for `ex_spring_only.json`: put these in the two command 
 
 ```sh
 # From the plugin folder. Windows: python; Linux/macOS: python3
-python -X utf8 src/devrun.py up --dir <project-folder>     # up / down / restart / init
-python -X utf8 src/panel.py --dir <project-folder>         # Run the dashboard in the current terminal
+# Windows
+python -X utf8 src/extend/devrun.py up --dir <project-folder>     # up / down / restart / init
+# Linux, macOS
+python3 -X utf8 src/extend/devrun.py up --dir <project-folder>     # up / down / restart / init
+# Windows
+python -X utf8 src/extend/panel.py --dir <project-folder>         # Run the dashboard in the current terminal
+# Linux, macOS
+python3 -X utf8 src/extend/panel.py --dir <project-folder>         # Run the dashboard in the current terminal
 ```
 
 - Use this to test code changes or inspect action failures directly in the console. herdr CLI must be able to connect to the server, so run it from a pane inside herdr.
@@ -429,3 +438,12 @@ python -X utf8 src/panel.py --dir <project-folder>         # Run the dashboard i
 - [Development](development.md): code layout, tests, adding config items and actions (Korean)
 - [Design and scope](start-idea.md) (Korean)
 - [TODO](todo.md): improvement list (Korean)
+
+## Platform differences
+
+- **Run commands**: Windows uses `python`, Linux and macOS use `python3` (see `herdr-plugin.toml`).
+- **Keys on Windows**: the terminal reads keys through the console. Ctrl+H (``) is told apart from Backspace (`backspace`) (`src/extend/term.py`, `_WindowsTerminal`).
+- **Keys on Linux and macOS**: the terminal switches to raw mode (`src/extend/term.py`, `_UnixTerminal`). Whether Ctrl+H is told apart from Backspace there is not verified; some terminals send the same code.
+- **macOS Command key**: not used. No `cmd-` binding in the code (`src/extend/panel.py`, `mods/herdr-devrun/main.js`). Whether the window's Ctrl+Q reaches the mod on macOS is not verified.
+- **Scripts**: `scripts/open-plugin.bat` runs on Windows only.
+- **Not verified here**: all keyboard behavior on Linux and macOS, including the points above.

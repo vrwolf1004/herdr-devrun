@@ -58,6 +58,10 @@
 
 이 플러그인은 Agents 사이드바 블록 대신 프로젝트 대시보드를 사용합니다.
 
+## GUI 창
+
+팔레트의 `herdr-devrun: open` 항목으로 devrun 창을 연다. 창은 드래그로 옮길 수 있다. 제목줄의 ✕ 버튼이나 Ctrl+Q를 누르면 `Close this window?` 확인 창이 뜨고, 그 창에서 Enter를 누르면 닫힌다.
+
 ## 설치
 
 ```sh

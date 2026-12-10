@@ -7,8 +7,9 @@ import sys
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[1] / "src"
-if str(SRC) not in sys.path:
-    sys.path.insert(0, str(SRC))
+for folder in (SRC / "core", SRC / "extend"):
+    if str(folder) not in sys.path:
+        sys.path.insert(0, str(folder))
 
 import i18n  # noqa: E402
 

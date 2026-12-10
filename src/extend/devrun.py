@@ -9,7 +9,7 @@
 프로젝트 위치는 액션을 실행한 pane 의 cwd 에서 위로 올라가며 .herdr-devrun.json 을 찾는다.
 수동 실행/테스트 시에는 --dir 로 시작 폴더를 지정한다.
 
-    python src/devrun.py up --dir C:\\path\\to\\project
+    python src/extend/devrun.py up --dir C:\\path\\to\\project
 """
 
 import argparse
@@ -18,6 +18,9 @@ import shlex
 import subprocess
 import sys
 from pathlib import Path
+
+# core 모듈(core, i18n, procs, presets)은 src/core 에 있다. 이 파일을 직접 실행해도 찾도록 경로를 넣는다.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "core"))
 
 import core
 from i18n import t
