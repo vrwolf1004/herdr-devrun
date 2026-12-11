@@ -3,7 +3,7 @@
 herdr 플러그인 pane(entrypoint "panel" / "panel-windows")으로 실행되며, 프로젝트 폴더는
 DEVRUN_PROJECT 로 받는다. 수동 실행/테스트 시에는 --dir 로 지정한다.
 
-  키    : ↑↓ 선택, Enter 시작/중지, Ctrl+S/X/R 전체 시작·중지·재시작, Ctrl+O 브라우저, Ctrl+E 설정, Ctrl+Q 종료, Ctrl+H 도움말
+  키    : ↑↓ 선택, Enter 시작/중지, Ctrl+T 수정, Ctrl+D 삭제, Ctrl+S/X/R 전체 시작·중지·재시작, Ctrl+O 브라우저, Ctrl+E 설정, Ctrl+Q 종료, Ctrl+H 도움말
   마우스: 행 클릭 선택, 행 더블클릭 시작/중지, 버튼 클릭, 휠 선택 이동
 """
 
@@ -48,7 +48,7 @@ assert set(STATUS_VIEW) == set(Status), "STATUS_VIEW is missing a Status"
 
 # 키: Enter 는 선택한 서비스 시작/중지, 나머지는 Ctrl+글자 (Ctrl+Q 묻고 종료, Ctrl+H 도움말 열기, Esc 도움말 닫기)
 KEY_COMMANDS = {"enter": "toggle", "": "ask_quit", "": "help",
-                "": "start_all", "": "stop_all", "": "restart_all", "": "browser", "": "config",
+                "": "start_all", "": "stop_all", "": "restart_all", "": "browser", "": "config", "": "edit", "": "delete",
                 "": "language"}
 # 한/영 상태가 한글이면 같은 자리의 두벌식 자모가 들어오므로 영문 키로 바꿔 받는다.
 HANGUL_KEYS = {"ㅛ": "y", "ㅜ": "n"}

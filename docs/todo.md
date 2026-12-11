@@ -1,29 +1,14 @@
 # TODO
 
-기준: 버전 0.6.7 (`herdr-plugin.toml`), 2026-12-10 갱신. 끝난 항목은 아래 "완료"에 한 줄로 남기고, 상세 설명은 지웠다. 이 문서는 설정 파일 형식을 바꾸는 항목에 `⚙`를 붙인다. 반영 전에 형식을 확정하고 [usage.md](usage.md)의 설정 표에도 추가한다.
+기준: 버전 0.6.7 (`herdr-plugin.toml`), 2026-12-11 갱신. 끝난 항목은 아래 "완료"에 한 줄로 남기고, 상세 설명은 지웠다. 이 문서는 설정 파일 형식을 바꾸는 항목에 `⚙`를 붙인다. 반영 전에 형식을 확정하고 [usage.md](usage.md)의 설정 표에도 추가한다.
 
 ## 열린 항목
 
 | # | 항목 | 상태 |
 |---|---|---|
-| 13 | 버전 태그 | 완료. 태그 `0.6.6`, `0.6.7`을 origin 에 올렸다. 태그 이름은 버전과 같다 |
-| 20 | 수정·삭제 단축키 | 열림. 줄 버튼 `✎`, `✕`에만 있고 키 맵(`KEY_COMMANDS`)에는 없다 |
 | 24 | 시작 중 상태가 오래 남음 | 열림. 코드상 지연은 최대 약 1.5초로 보이며, 실제 포트 열림 시각과 비교하지 않았다 |
-| 27 | 실제 터미널 확인 (남은 것) | 열림. 마우스 ✕ 삭제 알림과 브라우저 열기(`o`)를 확인하지 못했다 |
+| 27 | 실제 터미널 확인 (남은 것) | 열림. 마우스 ✕ 삭제 알림과 브라우저 열기(`o`)를 확인하지 못했다. Ctrl+T·Ctrl+D 도 실제 터미널에서는 아직 누르지 않았다 |
 | 19 | 서비스 추가 흐름 실제 확인 | 열림. 버퍼에서 한 프레임만 확인했다 |
-
-### 13. 버전 태그
-
-- `herdr-plugin.toml`은 `0.6.7`이고, 태그 `0.6.6`, `0.6.7`을 origin 에 올렸다. 예전 커밋 로그에는 `v0.3.0` 릴리스 메시지(`252af9f`)만 있다.
-- 태그를 달면 사용자가 `herdr plugin install vrwolf1004/herdr-devrun --ref <태그>`로 버전을 고정할 수 있다.
-- 범위: git 태그. 확인: `git tag`에 `0.6.7`이 있고 `herdr-plugin.toml`의 `version`과 같은지 본다.
-
-### 20. 수정·삭제 단축키
-
-- **현상**: 수정과 삭제는 줄 버튼에만 있다. 폭이 아주 좁으면 줄 버튼이 생략돼 수정·삭제에 닿을 방법이 없다.
-- **개선안**: 예약되지 않은 키를 골라 수정·삭제를 연다. 이미 쓰는 `Ctrl+S`, `Ctrl+X`, `Ctrl+R`, `Ctrl+O`, `Ctrl+E`, `Ctrl+H`, `Ctrl+C`는 피한다. 기존 키 동작은 바꾸지 않는다.
-- 범위: `src/extend/panel.py` (`KEY_COMMANDS`), `docs/usage.md`, `docs/usage.ko.md`, 키 안내 문구
-- 확인: 키로 수정 폼과 삭제 알림 창이 열리고, 폭 40에서도 같은 동작을 하는지 본다.
 
 ### 24. 시작 중 상태가 오래 남음
 
@@ -44,6 +29,8 @@
 
 ## 완료
 
+- 버전 태그 `0.6.6`, `0.6.7` 을 origin 에 올림 (`git tag` 로 확인)
+- 수정·삭제 단축키: `Ctrl+T` 수정, `Ctrl+D` 삭제 (`KEY_COMMANDS`). 줄 버튼이 안 보이는 좁은 폭에서도 동작한다 (`tests/test_key_commands.py`)
 - 설정·상태 파일 검증과 복구, 원자적 기록 (`tests/test_state_recovery.py`)
 - 서비스 시작 실패 시 pane 상태 정리 (`tests/test_state_recovery.py`)
 - 프로세스 감지 OS별 회귀 테스트 (`tests/test_procs.py`, `tests/test_process_detection.py`)
@@ -53,7 +40,7 @@
 - 시작 전 포트 사용 중 확인 (`error.port_in_use`)
 - 대시보드 중복 열기 방지, 서비스 목록 스크롤, 로그 미리보기 줄바꿈(`recent-unwrapped`), 행 선택 멈춤 감소, 좁은 폭 화면 깨짐
 - `depends_on`·`start_timeout`에 따른 실행 순서, 시간 초과 메시지에 기다린 서비스 이름 표시
-- 자동 테스트(`unittest`, GitHub Actions 3개 OS), LICENSE(MIT)
+- 자동 테스트(`unittest`, GitHub Actions 3개 OS), LICENSE(MIT). `.github/workflows/test.yml` 은 py_compile 과 `unittest discover` 를 돌린다
 - `term.py`의 실행되지 않는 `InterruptedError` 분기 제거 (코드에서 사라졌음을 확인)
 - 설정 파일 실행 보안 안내 (`usage.md`의 Security 항목)
 - `run` 액션: `herdr-plugin.toml`에 `run`/`run-windows`를 추가했고 `up`과 같은 명령을 쓴다

@@ -46,6 +46,8 @@ Press `Ctrl+H` to open the help popup over the dashboard. Press `Esc` to close i
 | --- | --- |
 | `↑` `↓` | Select a service |
 | `Enter` | Start or stop the selected service |
+| `Ctrl+T` | Edit the selected service |
+| `Ctrl+D` | Delete the selected service (asks first) |
 | `Ctrl+S` | Start all services |
 | `Ctrl+X` | Stop all services |
 | `Ctrl+R` | Restart all services (stop, then start) |

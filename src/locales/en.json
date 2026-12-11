@@ -1,6 +1,6 @@
 {
   "panel.hint.help": "Ctrl+H help",
-  "panel.help.body": "↑ ↓  select service\nEnter  start / stop\nCtrl+S  start all   Ctrl+X  stop all\nCtrl+R  restart all   Ctrl+O  browser   Ctrl+E  config\nCtrl+L  language   Ctrl+Q  quit\nEsc  close help",
+  "panel.help.body": "↑ ↓  select service\nEnter  start / stop\nCtrl+T  edit   Ctrl+D  delete\nCtrl+S  start all   Ctrl+X  stop all\nCtrl+R  restart all   Ctrl+O  browser   Ctrl+E  config\nCtrl+L  language   Ctrl+Q  quit\nEsc  close help",
   "notice.title": "devrun",
   "notice.error_title": "devrun error",
   "notice.already_running": "Already running: {label}",

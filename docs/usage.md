@@ -275,8 +275,8 @@ Each service row ends with `▶ Start` or `■ Stop`, `✎ Edit`, `✕ Delete`, 
 |---|---|---|
 | Select a service | Click a row or use the wheel | `↑` `↓` `Home` `End` |
 | Start/stop selected service | Double-click a row, or the Start/Stop button on its row | `Enter` |
-| Edit a service | `✎ Edit` on its row | none |
-| Delete a service | `✕ Delete` on its row | none |
+| Edit a service | `✎ Edit` on its row | `Ctrl+T` (works when the row buttons are hidden) |
+| Delete a service | `✕ Delete` on its row | `Ctrl+D` (asks first; same as the row button) |
 | Close a service pane | `⊗` on its row | none |
 | Start all / stop all | Buttons on the bottom button row | `Ctrl+S` / `Ctrl+X` |
 | Restart all (stop all, then start all) | none | `Ctrl+R` |
