@@ -1,6 +1,6 @@
 {
   "panel.hint.help": "Ctrl+H 도움말",
-  "panel.help.body": "↑ ↓  서비스 선택\nEnter  시작 / 중지\nCtrl+S  전체 시작   Ctrl+X  전체 종료\nCtrl+R  전체 재시작   Ctrl+O  브라우저   Ctrl+E  설정\nCtrl+L  언어   Ctrl+Q  종료\nEsc  도움말 닫기",
+  "panel.help.body": "↑ ↓  서비스 선택\nEnter  시작 / 중지\nCtrl+T  수정   Ctrl+D  삭제\nCtrl+S  전체 시작   Ctrl+X  전체 종료\nCtrl+R  전체 재시작   Ctrl+O  브라우저   Ctrl+E  설정\nCtrl+L  언어   Ctrl+Q  종료\nEsc  도움말 닫기",
   "notice.title": "devrun",
   "notice.error_title": "devrun 오류",
   "notice.already_running": "이미 실행 중입니다: {label}",
